@@ -244,7 +244,7 @@ const Dashboard = () => {
       Medium: "bg-amber-50 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400 border-amber-100 dark:border-amber-900/50",
       Low: "bg-slate-50 text-slate-700 dark:bg-slate-800 dark:text-slate-400 border-slate-200 dark:border-slate-700"
     };
-    return <span className={`px-2 py-0.5 rounded text-[11px] font-semibold border ${maps[p]}`}>{p}</span>;
+    return <span className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${maps[p]}`}>{p}</span>;
   };
 
   return (
@@ -257,10 +257,10 @@ const Dashboard = () => {
         className="fixed lg:sticky top-0 left-0 h-screen shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col z-30"
       >
         {/* Workspace Brand Header */}
-        <div className="h-16 flex items-center justify-between px-5 border-b border-slate-100 dark:border-slate-800 overflow-hidden">
+        <div className="h-20 flex items-center justify-between px-5 border-b border-slate-100 dark:border-slate-800 overflow-hidden">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm shrink-0">
-              <CheckSquare className="w-4 h-4 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-sm shrink-0">
+              <CheckSquare className="w-5 h-5 text-white" />
             </div>
             {!isSidebarCollapsed && (
               <span className="font-bold tracking-tight text-lg bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent truncate">
@@ -270,14 +270,14 @@ const Dashboard = () => {
           </div>
           <button
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-            className="p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
           >
-            {isSidebarCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            {isSidebarCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronLeft className="w-5 h-5" />}
           </button>
         </div>
 
         {/* Sidebar Navigation */}
-        <div className="flex-1 py-6 px-3 space-y-1 overflow-y-auto">
+        <div className="flex-1 py-6 px-3 space-y-1.5 overflow-y-auto">
           {[
             { name: "Dashboard", icon: LayoutDashboard },
             { name: "My Tasks", icon: Inbox },
@@ -292,11 +292,11 @@ const Dashboard = () => {
               <button
                 key={tab.name}
                 onClick={() => tab.name !== "Calendar" && tab.name !== "Analytics" && setActiveTab(tab.name)}
-                className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-sm font-medium relative transition-colors ${
+                className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold relative transition-all ${
                   isActive
-                    ? "text-blue-600 bg-blue-50/50 dark:bg-blue-950/20"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800"
-                } ${tab.badge ? "opacity-55 cursor-not-allowed" : "cursor-pointer"}`}
+                    ? "text-blue-600 bg-blue-50 dark:bg-blue-950/30 shadow-sm"
+                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800/80"
+                } ${tab.badge ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}`}
               >
                 {isActive && (
                   <motion.div
@@ -304,10 +304,10 @@ const Dashboard = () => {
                     className="absolute left-0 w-1 h-3/5 bg-blue-600 rounded-r-full"
                   />
                 )}
-                <Icon className={`w-4 h-4 shrink-0 ${isActive ? "text-blue-600" : "text-slate-400 dark:text-slate-500"}`} />
-                {!isSidebarCollapsed && <span className="truncate">{tab.name}</span>}
+                <Icon className={`w-5 h-5 shrink-0 ${isActive ? "text-blue-600" : "text-slate-400 dark:text-slate-500"}`} />
+                {!isSidebarCollapsed && <span className="truncate text-[15px]">{tab.name}</span>}
                 {!isSidebarCollapsed && tab.badge && (
-                  <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-semibold border border-slate-200 dark:border-slate-700">
+                  <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 font-bold border border-slate-200 dark:border-slate-700">
                     {tab.badge}
                   </span>
                 )}
@@ -317,23 +317,23 @@ const Dashboard = () => {
         </div>
 
         {/* Sidebar Footer */}
-        <div className="p-4 border-t border-slate-100 dark:border-slate-800 space-y-3">
+        <div className="p-5 border-t border-slate-100 dark:border-slate-800 space-y-4">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="w-9 h-9 rounded-full bg-blue-600/10 text-blue-600 border border-blue-200/50 dark:border-blue-900/50 flex items-center justify-center font-bold shrink-0">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 text-white border-2 border-blue-300/30 dark:border-blue-700/30 flex items-center justify-center text-sm font-extrabold shrink-0 shadow-sm">
               {user?.name?.charAt(0).toUpperCase()}
             </div>
             {!isSidebarCollapsed && (
               <div className="flex-1 min-w-0">
-                <h4 className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">{user?.name}</h4>
-                <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate">{user?.email}</p>
+                <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 truncate">{user?.name}</h4>
+                <p className="text-xs text-slate-400 dark:text-slate-500 truncate">{user?.email}</p>
               </div>
             )}
           </div>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all cursor-pointer"
+            className="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 transition-all cursor-pointer"
           >
-            <LogOut className="w-4 h-4 shrink-0" />
+            <LogOut className="w-5 h-5 shrink-0" />
             {!isSidebarCollapsed && <span>Log out</span>}
           </button>
         </div>
@@ -343,51 +343,51 @@ const Dashboard = () => {
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         
         {/* Sticky Top Header */}
-        <header className="sticky top-0 z-20 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between shrink-0">
+        <header className="sticky top-0 z-20 h-20 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between shrink-0">
           {/* Top Bar Left: Search */}
-          <div className="flex items-center gap-4 flex-1 max-w-md">
+          <div className="flex items-center gap-4 flex-1 max-w-lg">
             <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400" />
               <input
                 id="search-input"
                 type="text"
                 placeholder="Search everything..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-14 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-600 transition-colors placeholder-slate-400 dark:placeholder-slate-500"
+                className="w-full pl-11 pr-14 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-850 text-base focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:focus:ring-blue-600 transition-colors placeholder-slate-400 dark:placeholder-slate-500"
               />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold bg-slate-200/60 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-1.5 py-0.5 rounded border border-slate-300/35 dark:border-slate-750">
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold bg-slate-200/65 dark:bg-slate-800 text-slate-500 dark:text-slate-400 px-2 py-0.5 rounded-md border border-slate-300/35 dark:border-slate-750">
                 /
               </span>
             </div>
           </div>
 
           {/* Top Bar Right: Settings / Actions */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5">
             <div className="relative">
               <button 
                 onClick={() => setShowNotifications(!showNotifications)}
-                className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative cursor-pointer"
+                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative cursor-pointer"
               >
-                <Bell className="w-4 h-4" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-blue-600 rounded-full"></span>
+                <Bell className="w-5 h-5" />
+                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-blue-600 rounded-full border-2 border-white dark:border-slate-900"></span>
               </button>
               
               <AnimatePresence>
                 {showNotifications && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-premium-lg p-4 z-40"
+                    exit={{ opacity: 0, y: 12 }}
+                    className="absolute right-0 mt-3 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-premium-lg p-5 z-40"
                   >
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3">Notifications</h4>
-                    <div className="space-y-3">
-                      <div className="flex gap-3 text-xs">
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-405 dark:text-slate-500 mb-4">Notifications</h4>
+                    <div className="space-y-4">
+                      <div className="flex gap-3 text-sm">
                         <div className="w-2 h-2 mt-1.5 rounded-full bg-blue-600 shrink-0"></div>
                         <div>
-                          <p className="font-semibold">Welcome to TaskTracker Pro!</p>
-                          <p className="text-slate-500 dark:text-slate-400 mt-0.5">Explore Kanban boards, analytics charts, and keyboard shortcuts.</p>
+                          <p className="font-semibold text-slate-800 dark:text-slate-200">Welcome to TaskTracker Pro!</p>
+                          <p className="text-xs text-slate-550 dark:text-slate-400 mt-1 leading-relaxed">Explore Kanban boards, analytics charts, and keyboard shortcuts.</p>
                         </div>
                       </div>
                     </div>
@@ -398,18 +398,18 @@ const Dashboard = () => {
 
             <button
               onClick={() => setIsDarkMode(!isDarkMode)}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
             >
-              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
 
-            <div className="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+            <div className="h-7 w-px bg-slate-200 dark:bg-slate-800"></div>
 
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => { setEditingTask(null); setShowForm(true); }}
-              className="flex items-center gap-1.5 bg-blue-600 text-white px-3.5 py-1.5 rounded-lg text-sm font-semibold shadow-sm hover:bg-blue-700 transition-colors cursor-pointer"
+              className="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm hover:bg-blue-700 transition-all cursor-pointer hover:shadow-md"
             >
               <Plus className="w-4 h-4" />
               <span>Quick Add</span>
@@ -418,23 +418,23 @@ const Dashboard = () => {
         </header>
 
         {/* Scrollable Main Content Space */}
-        <div className="flex-1 overflow-y-auto px-6 py-8">
-          <div className="max-w-7xl mx-auto space-y-8">
+        <div className="flex-1 overflow-y-auto px-8 py-10 lg:px-12 lg:py-12">
+          <div className="max-w-7xl mx-auto space-y-10">
 
             {/* Dashboard Analytics View Section */}
             {activeTab === "Dashboard" && (
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="space-y-6"
+                className="space-y-8"
               >
                 <div>
                   <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Workspace Analytics</h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Real-time overview of current productivity performance metrics.</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">Real-time overview of current productivity performance metrics.</p>
                 </div>
 
                 {/* Progress Indicators & Metric Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
                   {[
                     { label: "Total Tasks", value: stats.total, color: "from-blue-500 to-indigo-600", desc: "active workspace" },
                     { label: "Pending", value: stats.pending, color: "from-slate-500 to-slate-600", desc: "not started yet" },
@@ -444,23 +444,23 @@ const Dashboard = () => {
                   ].map((stat) => (
                     <div
                       key={stat.label}
-                      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-premium flex flex-col justify-between overflow-hidden relative group"
+                      className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-premium flex flex-col justify-between overflow-hidden relative group transition-all hover:shadow-premium-lg border-slate-200/90 dark:border-slate-800/80"
                     >
                       {/* Hover subtle background color glow */}
                       <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-tr opacity-5 group-hover:opacity-10 transition-opacity rounded-bl-full" />
                       
-                      <div className="space-y-2">
-                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{stat.label}</span>
-                        <h3 className="text-3xl font-extrabold tracking-tight">{stat.value}</h3>
+                      <div className="space-y-2.5">
+                        <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">{stat.label}</span>
+                        <h3 className="text-4xl font-extrabold tracking-tight">{stat.value}</h3>
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-4 truncate">{stat.desc}</p>
+                      <p className="text-xs text-slate-500 mt-5 truncate">{stat.desc}</p>
                     </div>
                   ))}
                 </div>
 
                 {/* Overall completion banner */}
-                <div className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 rounded-2xl p-6 text-white flex flex-col md:flex-row items-center justify-between shadow-premium gap-6">
-                  <div className="space-y-2 max-w-md">
+                <div className="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-650 rounded-2xl p-8 text-white flex flex-col md:flex-row items-center justify-between shadow-premium gap-8">
+                  <div className="space-y-3 max-w-md">
                     <h3 className="text-2xl font-bold tracking-tight">Fantastic progress!</h3>
                     <p className="text-blue-100/90 text-sm leading-relaxed">
                       You have completed {stats.completionRate}% of your overall work load. Keep this level up and hit all deadlines.
@@ -468,8 +468,8 @@ const Dashboard = () => {
                   </div>
                   <div className="flex items-center gap-4 shrink-0">
                     {/* Ring indicator */}
-                    <div className="relative w-20 h-20 flex items-center justify-center bg-white/10 rounded-full border border-white/20">
-                      <span className="text-xl font-bold">{stats.completionRate}%</span>
+                    <div className="relative w-24 h-24 flex items-center justify-center bg-white/10 rounded-full border border-white/20">
+                      <span className="text-2xl font-bold">{stats.completionRate}%</span>
                     </div>
                   </div>
                 </div>
@@ -477,9 +477,9 @@ const Dashboard = () => {
             )}
 
             {/* Views Controls Bar */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-premium flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-premium flex flex-col sm:flex-row items-center justify-between gap-5 border-slate-200/90 dark:border-slate-800/80">
               {/* Left Side: Layout switch tab */}
-              <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-lg gap-0.5">
+              <div className="flex bg-slate-100 dark:bg-slate-850 p-1.5 rounded-xl gap-1">
                 {[
                   { mode: "board", label: "Board View", icon: Kanban },
                   { mode: "list", label: "List View", icon: List },
@@ -491,13 +491,13 @@ const Dashboard = () => {
                     <button
                       key={option.mode}
                       onClick={() => setViewMode(option.mode)}
-                      className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
+                      className={`flex items-center gap-2.5 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
                         isActive
                           ? "bg-white dark:bg-slate-700 text-blue-600 dark:text-white shadow-sm"
                           : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5" />
+                      <Icon className="w-4 h-4" />
                       <span>{option.label}</span>
                     </button>
                   );
@@ -505,13 +505,13 @@ const Dashboard = () => {
               </div>
 
               {/* Right Side: Filters, Sorting */}
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-4">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
+                  <SlidersHorizontal className="w-4 h-4 text-slate-400" />
                   <select
                     value={filterPriority}
                     onChange={(e) => setFilterPriority(e.target.value)}
-                    className="bg-transparent text-xs font-semibold text-slate-600 dark:text-slate-300 border-none focus:ring-0 cursor-pointer"
+                    className="bg-transparent text-sm font-bold text-slate-600 dark:text-slate-350 border-none focus:ring-0 cursor-pointer py-1.5"
                   >
                     <option value="All">All Priorities</option>
                     <option value="Low">Low Priority</option>
@@ -520,14 +520,14 @@ const Dashboard = () => {
                   </select>
                 </div>
 
-                <div className="h-4 w-px bg-slate-200 dark:bg-slate-800"></div>
+                <div className="h-5 w-px bg-slate-200 dark:bg-slate-800"></div>
 
                 <div className="flex items-center gap-2">
-                  <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
+                  <ArrowUpDown className="w-4 h-4 text-slate-400" />
                   <select
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value)}
-                    className="bg-transparent text-xs font-semibold text-slate-600 dark:text-slate-300 border-none focus:ring-0 cursor-pointer"
+                    className="bg-transparent text-sm font-bold text-slate-600 dark:text-slate-350 border-none focus:ring-0 cursor-pointer py-1.5"
                   >
                     <option value="newest">Sort: Newest</option>
                     <option value="oldest">Sort: Oldest</option>
@@ -546,18 +546,20 @@ const Dashboard = () => {
                 ))}
               </div>
             ) : processedTasks.length === 0 ? (
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-dashed rounded-2xl p-16 text-center max-w-lg mx-auto shadow-premium">
-                <Inbox className="w-12 h-12 text-slate-400 dark:text-slate-600 mx-auto mb-4" />
-                <h3 className="text-lg font-bold">No tasks matching current filter</h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 mb-6">
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 border-dashed rounded-2xl p-20 text-center max-w-lg mx-auto shadow-premium">
+                <Inbox className="w-14 h-14 text-slate-300 dark:text-slate-600 mx-auto mb-6" />
+                <h3 className="text-xl font-extrabold text-slate-800 dark:text-slate-100">No tasks matching current filter</h3>
+                <p className="text-base text-slate-500 dark:text-slate-400 mt-3 mb-8 leading-relaxed">
                   Get organized and start by tracking another task. All created elements instantly sync.
                 </p>
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => { setEditingTask(null); setShowForm(true); }}
-                  className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-sm hover:bg-blue-700 transition-colors"
+                  className="bg-blue-600 text-white px-8 py-3.5 rounded-xl text-base font-bold shadow-sm hover:bg-blue-700 transition-all hover:shadow-md"
                 >
                   Create Task
-                </button>
+                </motion.button>
               </div>
             ) : (
               <div className="relative">
@@ -567,7 +569,7 @@ const Dashboard = () => {
                     key="board-view"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start"
+                    className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start"
                   >
                     {[
                       { status: "Pending", title: "To Do", bg: "bg-slate-100 dark:bg-slate-900/60" },
@@ -578,18 +580,18 @@ const Dashboard = () => {
                       return (
                         <div
                           key={col.status}
-                          className={`rounded-2xl p-4 border border-slate-200 dark:border-slate-800 ${col.bg}`}
+                          className={`rounded-2xl p-6 border border-slate-200 dark:border-slate-800 ${col.bg}`}
                         >
-                          <div className="flex items-center justify-between mb-4 px-1.5">
-                            <div className="flex items-center gap-2">
-                              <span className="font-bold text-sm tracking-tight">{col.title}</span>
-                              <span className="text-[10px] px-1.5 py-0.5 font-semibold text-slate-500 bg-slate-200/50 dark:bg-slate-800 rounded-md">
+                          <div className="flex items-center justify-between mb-4.5 px-1.5">
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-bold text-base tracking-tight">{col.title}</span>
+                              <span className="text-[11px] px-2 py-0.5 font-semibold text-slate-500 bg-slate-200/50 dark:bg-slate-800 rounded-md">
                                 {colTasks.length}
                               </span>
                             </div>
                           </div>
 
-                          <div className="space-y-3.5 min-h-[300px]">
+                          <div className="space-y-5 min-h-[300px]">
                             {colTasks.map((task) => (
                               <TaskCard
                                 key={task._id}
@@ -612,7 +614,7 @@ const Dashboard = () => {
                     key="list-view"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="space-y-3.5"
+                    className="space-y-5"
                   >
                     {processedTasks.map((task) => (
                       <TaskCard
@@ -632,52 +634,52 @@ const Dashboard = () => {
                     key="table-view"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-premium"
+                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-premium"
                   >
                     <table className="w-full text-left text-sm border-collapse">
                       <thead>
                         <tr className="bg-slate-50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800 text-slate-500 font-semibold">
-                          <th className="p-4 w-12 text-center">Status</th>
-                          <th className="p-4">Task Name</th>
-                          <th className="p-4">Priority</th>
-                          <th className="p-4">Due Date</th>
-                          <th className="p-4 text-right">Actions</th>
+                          <th className="p-5 w-14 text-center">Status</th>
+                          <th className="p-5 text-base">Task Name</th>
+                          <th className="p-5 text-base">Priority</th>
+                          <th className="p-5 text-base">Due Date</th>
+                          <th className="p-5 text-base text-right">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         {processedTasks.map((task) => (
                           <tr key={task._id} className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
-                            <td className="p-4 text-center">
+                            <td className="p-5 text-center">
                               <input
                                 type="checkbox"
                                 checked={task.status === "Completed"}
                                 onChange={() => handleStatusChange(task._id, task.status === "Completed" ? "Pending" : "Completed")}
-                                className="h-4.5 w-4.5 rounded border-slate-350 dark:border-slate-700 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                                className="h-5 w-5 rounded border-slate-350 dark:border-slate-700 text-blue-600 focus:ring-blue-500 cursor-pointer"
                               />
                             </td>
-                            <td className="p-4">
-                              <span className={`font-semibold ${task.status === "Completed" ? "line-through text-slate-400" : ""}`}>
+                            <td className="p-5">
+                              <span className={`text-base font-bold ${task.status === "Completed" ? "line-through text-slate-400" : "text-slate-900 dark:text-slate-100"}`}>
                                 {task.title}
                               </span>
                               {task.description && (
                                 <p className="text-xs text-slate-400 mt-0.5 truncate max-w-md">{task.description}</p>
                               )}
                             </td>
-                            <td className="p-4">{renderPriorityBadge(task.priority)}</td>
-                            <td className="p-4 text-slate-500 dark:text-slate-450 text-xs font-semibold">
-                              {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : "No deadline"}
+                            <td className="p-5">{renderPriorityBadge(task.priority)}</td>
+                            <td className="p-5 text-slate-500 dark:text-slate-400 text-sm font-semibold">
+                              {task.dueDate ? new Date(task.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "No deadline"}
                             </td>
-                            <td className="p-4 text-right">
+                            <td className="p-5 text-right">
                               <div className="inline-flex gap-2">
                                 <button
                                   onClick={() => handleEdit(task)}
-                                  className="text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 px-2.5 py-1 rounded"
+                                  className="text-sm font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg transition-colors"
                                 >
                                   Edit
                                 </button>
                                 <button
                                   onClick={() => handleDeleteTask(task._id)}
-                                  className="text-xs font-semibold bg-red-55/60 dark:bg-red-950/20 text-red-600 hover:bg-red-100 px-2.5 py-1 rounded"
+                                  className="text-sm font-bold bg-red-50 dark:bg-red-950/20 text-red-600 hover:bg-red-100 dark:hover:bg-red-950/40 px-4 py-2 rounded-lg transition-colors"
                                 >
                                   Delete
                                 </button>
