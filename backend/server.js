@@ -1,8 +1,14 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const taskRoutes = require("./routes/taskRoutes");
 
 dotenv.config();
+
+// Connect to MongoDB
+connectDB();
 
 const app = express();
 
@@ -10,7 +16,11 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Test Route
+// API Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/tasks", taskRoutes);
+
+// Health check route
 app.get("/", (req, res) => {
   res.send("Task Tracker API is running...");
 });
